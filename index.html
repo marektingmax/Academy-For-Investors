@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Ads Plan of Action 2026 — Academy for Investors</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1877F2;
+    --blue-dark: #0a5fd4;
+    --blue-light: #e8f0fe;
+    --gold: #F5A623;
+    --gold-dark: #d48a0f;
+    --dark: #0a0f1e;
+    --dark-2: #111827;
+    --dark-3: #1a2236;
+    --dark-4: #1e2d45;
+    --mid: #2d3e5c;
+    --text-primary: #f0f4ff;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border: rgba(255,255,255,0.06);
+    --border-accent: rgba(24,119,242,0.3);
+    --glow: rgba(24,119,242,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── GRID BG ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(24,119,242,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24,119,242,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(24,119,242,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(24,119,242,0.1);
+    border: 1px solid rgba(24,119,242,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7eb3f8;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #1877F2;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 span { color: var(--blue); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blue);
+    display: block;
+  }
+
+  .hero-stat .lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s 0.6s ease both;
+  }
+
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(45deg);
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(6px); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-desc {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    font-size: 1rem;
+  }
+
+  /* ── SHIFT SECTION ── */
+  .shift-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .shift-card {
+    background: var(--dark-2);
+    padding: 2rem 1.5rem;
+    transition: background 0.25s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, background 0.25s;
+  }
+
+  .shift-card:hover { background: var(--dark-3); }
+  .shift-card.visible { opacity: 1; transform: translateY(0); }
+
+  .shift-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(24,119,242,0.12);
+    border: 1px solid rgba(24,119,242,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .shift-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+
+  .shift-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ── FUNNEL ── */
+  .funnel-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 700px) {
+    .funnel-wrap { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  .funnel-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .funnel-card.visible { opacity: 1; transform: translateY(0); }
+
+  .funnel-header {
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .tofu .funnel-header { background: rgba(24,119,242,0.08); border-bottom: 1px solid rgba(24,119,242,0.12); }
+  .bofu .funnel-header { background: rgba(245,166,35,0.08); border-bottom: 1px solid rgba(245,166,35,0.12); }
+
+  .funnel-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  .tofu .funnel-badge { background: rgba(24,119,242,0.15); color: #7eb3f8; }
+  .bofu .funnel-badge { background: rgba(245,166,35,0.15); color: #f5c56e; }
+
+  .funnel-header h3 { font-size: 1.1rem; font-weight: 700; }
+  .tofu .funnel-header h3 { color: #7eb3f8; }
+  .bofu .funnel-header h3 { color: #f5c56e; }
+
+  .funnel-header p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+  .funnel-body {
+    background: var(--dark-2);
+    padding: 1.5rem;
+  }
+
+  .funnel-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  .content-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .content-list li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .content-list li::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .tofu .content-list li::before { background: #1877F2; }
+  .bofu .content-list li::before { background: var(--gold); }
+
+  .goal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tofu .goal-pill { background: rgba(24,119,242,0.1); color: #7eb3f8; border: 1px solid rgba(24,119,242,0.2); }
+  .bofu .goal-pill { background: rgba(245,166,35,0.1); color: #f5c56e; border: 1px solid rgba(245,166,35,0.2); }
+
+  /* ── CREATIVE SECTION ── */
+  .creative-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .creative-card {
+    background: var(--dark-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s, background 0.25s;
+    cursor: default;
+  }
+
+  .creative-card:hover {
+    border-color: rgba(24,119,242,0.3);
+    background: var(--dark-3);
+  }
+
+  .creative-card.visible { opacity: 1; transform: translateY(0); }
+
+  .creative-card .icon { font-size: 24px; margin-bottom: 0.75rem; display: block; }
+  .creative-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 0.5rem; }
+  .creative-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ── PHASE TIMELINE ── */
+  .phases {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .phases::before {
+    content: '';
+    position: absolute;
+    left: 24px; top: 48px; bottom: 48px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--blue) 0%, var(--gold) 100%);
+  }
+
+  .phase-row {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    padding: 1.5rem 0;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .phase-row.visible { opacity: 1; transform: translateX(0); }
+
+  .phase-dot {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .phase-row:nth-child(1) .phase-dot { background: var(--blue); color: white; }
+  .phase-row:nth-child(2) .phase-dot { background: var(--gold); color: var(--dark); }
+
+  .phase-content {
+    background: var(--dark-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    flex: 1;
+  }
+
+  .phase-content h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .phase-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .phase-tag {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* ── BUDGET ── */
+  .budget-vis {
+    background: var(--dark-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 600px;
+  }
+
+  .budget-bar-wrap {
+    margin-bottom: 1.5rem;
+  }
+
+  .budget-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .budget-bar {
+    height: 12px;
+    border-radius: 100px;
+    background: var(--dark-3);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .budget-fill {
+    height: 100%;
+    border-radius: 100px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .budget-fill.tofu-fill { background: linear-gradient(90deg, #1877F2, #4aa0f8); }
+  .budget-fill.bofu-fill { background: linear-gradient(90deg, #F5A623, #f7c462); }
+
+  .budget-pct {
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .budget-pct.tofu-pct { color: #4aa0f8; }
+  .budget-pct.bofu-pct { color: var(--gold); }
+
+  /* ── TRACKING ── */
+  .tracking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .track-card {
+    background: var(--dark-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .track-card.visible { opacity: 1; transform: translateY(0); }
+
+  .track-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .track-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .track-card p { font-size: 12px; color: var(--text-muted); }
+
+  /* ── OUTCOMES ── */
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .outcome-card {
+    background: linear-gradient(135deg, var(--dark-3), var(--dark-2));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .outcome-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .outcome-card:nth-child(1)::before { background: #1877F2; }
+  .outcome-card:nth-child(2)::before { background: #2dbe6c; }
+  .outcome-card:nth-child(3)::before { background: var(--gold); }
+
+  .outcome-card.visible { opacity: 1; transform: translateY(0); }
+  .outcome-num { font-size: 2.2rem; font-weight: 700; display: block; margin-bottom: 0.25rem; }
+  .outcome-card:nth-child(1) .outcome-num { color: #4aa0f8; }
+  .outcome-card:nth-child(2) .outcome-num { color: #2dbe6c; }
+  .outcome-card:nth-child(3) .outcome-num { color: var(--gold); }
+
+  .outcome-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .outcome-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── KSF SECTION ── */
+  .ksf-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .ksf-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--dark-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.25s;
+  }
+
+  .ksf-item:hover { border-color: rgba(24,119,242,0.25); }
+  .ksf-item.visible { opacity: 1; transform: translateY(0); }
+
+  .ksf-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: rgba(24,119,242,0.1);
+    border: 1px solid rgba(24,119,242,0.2);
+    color: #7eb3f8;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ksf-item h4 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .ksf-item p { font-size: 12px; color: var(--text-secondary); }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 5rem 2rem 6rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(24,119,242,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-box {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--dark-2);
+    border: 1px solid rgba(24,119,242,0.2);
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #1877F2, var(--gold), transparent);
+  }
+
+  .cta-box h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+  .cta-box p { color: var(--text-secondary); margin-bottom: 2rem; }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .cta-btn:hover { background: var(--blue-dark); transform: translateY(-2px); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ── ANIMS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TARGETING BLOCK ── */
+  .targeting-block {
+    background: var(--dark-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .targeting-left { flex: 1; min-width: 200px; }
+  .targeting-right { flex: 2; min-width: 260px; }
+
+  .target-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(24,119,242,0.08);
+    border: 1px solid rgba(24,119,242,0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #7eb3f8;
+    margin: 4px;
+    font-weight: 700;
+  }
+
+  .target-tag .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #1877F2;
+  }
+
+  /* Refresh counter */
+  .refresh-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: #f5c56e;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Academy for Investors</div>
+  <ul class="nav-links">
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#funnel">Funnel</a></li>
+    <li><a href="#creative">Creative</a></li>
+    <li><a href="#phases">Phases</a></li>
+    <li><a href="#tracking">Tracking</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div>
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Meta Ads · Plan of Action 2026
+    </div>
+    <h1>A <span>Full-System</span> Meta Ads<br>Strategy That Scales</h1>
+    <p class="hero-sub">Combining creative-first execution, AI-driven campaigns, and a structured funnel to generate qualified leads and consistent conversions for investment education.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">2</span>
+        <span class="lbl">Funnel Stages</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">7–10</span>
+        <span class="lbl">Day Creative Cycle</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">70%</span>
+        <span class="lbl">Conversion Budget</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">2–3</span>
+        <span class="lbl">Weeks to Learning</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    Scroll to explore
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PLATFORM SHIFTS -->
+<section id="platform">
+  <div class="container">
+    <div class="section-label">Platform Strategy · 2026</div>
+    <h2 class="section-title">Meta Advertising Has Shifted</h2>
+    <p class="section-desc">The rules have changed. What worked in 2022 is not what drives results today. Here's what the algorithm now rewards.</p>
+
+    <div class="shift-grid">
+      <div class="shift-card">
+        <div class="shift-icon">🎬</div>
+        <h3>Creative Is Targeting</h3>
+        <p>Creative quality now acts as the primary targeting signal — not interest stacks or demographic filters.</p>
+      </div>
+      <div class="shift-card">
+        <div class="shift-icon">🌐</div>
+        <h3>Broad Wins</h3>
+        <p>Broad targeting consistently outperforms narrow interest targeting. Let the algorithm find your buyers.</p>
+      </div>
+      <div class="shift-card">
+        <div class="shift-icon">🤖</div>
+        <h3>AI-Driven Campaigns</h3>
+        <p>Advantage+ is the new standard. Meta's AI optimises based on engagement and conversion signals.</p>
+      </div>
+      <div class="shift-card">
+        <div class="shift-icon">📊</div>
+        <h3>Data Signal Quality</h3>
+        <p>Success depends on feeding the algorithm clean, accurate conversion events through Pixel + CAPI.</p>
+      </div>
+    </div>
+
+    <div style="background: rgba(24,119,242,0.06); border: 1px solid rgba(24,119,242,0.15); border-radius: 14px; padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+      <div style="font-size: 2rem;">→</div>
+      <div>
+        <p style="font-weight: 700; margin-bottom: 4px;">What This Means for Us</p>
+        <p style="color: var(--text-secondary); font-size: 14px;">Success in 2026 is not about targeting hacks. It's about building a system: <strong style="color: var(--text-primary);">strong creatives + clear messaging + high-quality conversion signals.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FUNNEL -->
+<section id="funnel">
+  <div class="container">
+    <div class="section-label">Funnel Structure</div>
+    <h2 class="section-title">Two-Stage Conversion Funnel</h2>
+    <p class="section-desc">We don't sell cold. We warm the audience up at the top, then convert at the bottom. Every stage has a clear objective.</p>
+
+    <div class="funnel-wrap">
+      <div class="funnel-card tofu">
+        <div class="funnel-header">
+          <div>
+            <div class="funnel-badge">TOFU</div>
+            <h3 style="margin-top: 8px;">Top of Funnel</h3>
+            <p>Awareness & Trust Building</p>
+          </div>
+        </div>
+        <div class="funnel-body">
+          <p class="funnel-label">Objective</p>
+          <p style="font-size: 13px; color: #7eb3f8; font-weight: 700; margin-bottom: 1.25rem;">Video Views &amp; Engagement</p>
+          <p class="funnel-label">Content Types</p>
+          <ul class="content-list">
+            <li>Educational Reels — "Why 90% of traders fail"</li>
+            <li>Short-form investing insights</li>
+            <li>Problem-awareness content</li>
+            <li>Hook-driven authority clips</li>
+          </ul>
+          <div class="goal-pill">🎯 Goal: Build trust &amp; audience pool</div>
+        </div>
+      </div>
+
+      <div class="funnel-card bofu">
+        <div class="funnel-header">
+          <div>
+            <div class="funnel-badge">BOFU</div>
+            <h3 style="margin-top: 8px;">Bottom of Funnel</h3>
+            <p>Lead Gen &amp; Conversion</p>
+          </div>
+        </div>
+        <div class="funnel-body">
+          <p class="funnel-label">Objective</p>
+          <p style="font-size: 13px; color: #f5c56e; font-weight: 700; margin-bottom: 1.25rem;">Traffic, Leads &amp; Purchases</p>
+          <p class="funnel-label">Content Types</p>
+          <ul class="content-list">
+            <li>Free webinar / beginner training offer</li>
+            <li>Case studies &amp; student testimonials</li>
+            <li>Direct response lead capture ads</li>
+            <li>View Content → Lead → Purchase</li>
+          </ul>
+          <div class="goal-pill">💰 Goal: Capture consistent sales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CREATIVE -->
+<section id="creative">
+  <div class="container">
+    <div class="section-label">Creative Strategy</div>
+    <h2 class="section-title">Creative Is the Most Important Variable</h2>
+    <p class="section-desc">In 2026, your creative is your targeting. The algorithm distributes to whoever engages. So the ad has to do the qualifying.</p>
+
+    <div class="creative-grid">
+      <div class="creative-card">
+        <span class="icon">📱</span>
+        <h4>Vertical First</h4>
+        <p>Short-form vertical videos built Reels-first. Full-screen, thumb-stopping, native-feel content.</p>
+      </div>
+      <div class="creative-card">
+        <span class="icon">⚡</span>
+        <h4>Hook-Driven (3 Seconds)</h4>
+        <p>The first 3 seconds are everything. Bold text, a pattern interrupt, or a provocative statement.</p>
+      </div>
+      <div class="creative-card">
+        <span class="icon">🎙️</span>
+        <h4>UGC-Style</h4>
+        <p>Real, raw, relatable content. No studio lighting. Authentic delivery outperforms polished ads.</p>
+      </div>
+      <div class="creative-card">
+        <span class="icon">📖</span>
+        <h4>Problem → Solution</h4>
+        <p>Start with pain. "Mistakes beginners make" → then pivot to the outcome your course delivers.</p>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+      <div style="background: var(--dark-2); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;">
+        <p class="funnel-label" style="margin-bottom: 1rem;">Example Creative Angles</p>
+        <ul class="content-list" style="color: var(--text-secondary);">
+          <li style="color: var(--text-secondary);">"Mistakes beginners make in trading"</li>
+          <li style="color: var(--text-secondary);">"How I started investing with ₹X"</li>
+          <li style="color: var(--text-secondary);">Student success stories / testimonials</li>
+          <li style="color: var(--text-secondary);">Mentor explaining key concepts</li>
+        </ul>
+      </div>
+      <div style="background: var(--dark-2); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;">
+        <p class="funnel-label" style="margin-bottom: 1rem;">Creative Refresh Cycle</p>
+        <div style="text-align: center; padding: 1rem 0;">
+          <div class="refresh-pill">🔄 New creative every 7–10 days</div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 1rem;">Kill ad fatigue before it kills your ROAS. Fresh creative keeps CPMs low and engagement high.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASES -->
+<section id="phases">
+  <div class="container">
+    <div class="section-label">Campaign Structure</div>
+    <h2 class="section-title">Two Phases: Test, Then Scale</h2>
+    <p class="section-desc">We start lean, identify winners, then scale aggressively. No wasted spend on assumptions.</p>
+
+    <div class="phases">
+      <div class="phase-row">
+        <div class="phase-dot">01</div>
+        <div class="phase-content">
+          <h3 style="color: #4aa0f8;">Phase 1 — Testing</h3>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 1rem;">Launch lean campaigns with multiple creative variants. Let the algorithm identify what resonates before committing budget.</p>
+          <div class="phase-tags">
+            <span class="phase-tag">1–2 Campaigns</span>
+            <span class="phase-tag">Broad audience targeting</span>
+            <span class="phase-tag">3–5 creatives per ad set</span>
+            <span class="phase-tag">No over-segmentation</span>
+            <span class="phase-tag">Learning phase focus</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-dot">02</div>
+        <div class="phase-content">
+          <h3 style="color: #f5c56e;">Phase 2 — Scaling</h3>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 1rem;">Shift winning creatives into Advantage+ campaigns. Increase budget on proven performers and cut what doesn't work — quickly.</p>
+          <div class="phase-tags">
+            <span class="phase-tag">Advantage+ campaigns</span>
+            <span class="phase-tag">Scale winning creatives</span>
+            <span class="phase-tag">Kill underperformers fast</span>
+            <span class="phase-tag">AI-driven optimisation</span>
+            <span class="phase-tag">CBO budget control</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TARGETING -->
+<section>
+  <div class="container">
+    <div class="section-label">Targeting Strategy</div>
+    <h2 class="section-title">Broad. AI-Driven. Minimal Friction.</h2>
+    <p class="section-desc">Resist the urge to over-target. Let Meta's algorithm find your audience using creative engagement as the signal.</p>
+
+    <div class="targeting-block">
+      <div class="targeting-left">
+        <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 1rem;">Approach</p>
+        <div>
+          <div class="target-tag"><span class="dot"></span> Broad Targeting</div>
+          <div class="target-tag"><span class="dot"></span> Advantage+ Targeting</div>
+          <div class="target-tag"><span class="dot"></span> Minimal Interest Stacking</div>
+        </div>
+      </div>
+      <div class="targeting-right">
+        <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 1rem;">Why This Works</p>
+        <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">Meta's AI has billions of data points. When you over-segment with interest stacks, you restrict the algorithm and increase CPMs. By going broad, you allow the system to find people who <em style="color: var(--text-primary);">actually engage</em> with your specific creative — leading to lower costs and better qualified leads over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRACKING -->
+<section id="tracking">
+  <div class="container">
+    <div class="section-label">Tracking &amp; Data</div>
+    <h2 class="section-title">Data Quality Is Non-Negotiable</h2>
+    <p class="section-desc">Meta's AI is only as good as the data you feed it. Accurate conversion signals are what separate a learning campaign from a scaling one.</p>
+
+    <div class="tracking-grid">
+      <div class="track-card">
+        <div class="track-icon" style="background: rgba(24,119,242,0.1);">🔵</div>
+        <h4>Meta Pixel</h4>
+        <p>Properly installed and verified across all landing pages</p>
+      </div>
+      <div class="track-card">
+        <div class="track-icon" style="background: rgba(45,190,108,0.1);">⚡</div>
+        <h4>Conversion API (CAPI)</h4>
+        <p>Server-side events to bypass browser restrictions and iOS limitations</p>
+      </div>
+      <div class="track-card">
+        <div class="track-icon" style="background: rgba(245,166,35,0.1);">👁️</div>
+        <h4>View Content</h4>
+        <p>Track when prospects engage with course or offer pages</p>
+      </div>
+      <div class="track-card">
+        <div class="track-icon" style="background: rgba(142,68,173,0.1);">📋</div>
+        <h4>Lead Event</h4>
+        <p>Fire on form submission, webinar sign-up, or free resource download</p>
+      </div>
+      <div class="track-card">
+        <div class="track-icon" style="background: rgba(231,76,60,0.1);">💳</div>
+        <h4>Purchase Event</h4>
+        <p>Passed with transaction value for ROAS optimisation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BUDGET -->
+<section>
+  <div class="container">
+    <div class="section-label">Budget Allocation</div>
+    <h2 class="section-title">Weighted Toward Conversion</h2>
+    <p class="section-desc">We invest primarily where it converts — but keep awareness funded to continuously expand the top of our funnel.</p>
+
+    <div class="budget-vis">
+      <div class="budget-bar-wrap">
+        <div class="budget-labels">
+          <span style="color: #4aa0f8; font-weight: 700;">Top Funnel — Awareness</span>
+          <span class="budget-pct tofu-pct" id="tofu-pct">0%</span>
+        </div>
+        <div class="budget-bar">
+          <div class="budget-fill tofu-fill" id="tofu-fill"></div>
+        </div>
+      </div>
+      <div class="budget-bar-wrap">
+        <div class="budget-labels">
+          <span style="color: var(--gold); font-weight: 700;">Bottom Funnel — Conversion</span>
+          <span class="budget-pct bofu-pct" id="bofu-pct">0%</span>
+        </div>
+        <div class="budget-bar">
+          <div class="budget-fill bofu-fill" id="bofu-fill"></div>
+        </div>
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 1rem;">Budget split will be refined based on performance signals and ROAS data from Phase 1 testing.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="container">
+    <div class="section-label">Expected Outcomes</div>
+    <h2 class="section-title">What to Expect and When</h2>
+    <p class="section-desc">Building a scalable acquisition system takes structured time. Here's the expected progression.</p>
+
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <span class="outcome-num">2–3</span>
+        <h4>Weeks to Algorithm Learning</h4>
+        <p>Meta's AI reaches optimisation maturity after consistent data signals flow through the pixel and CAPI setup.</p>
+      </div>
+      <div class="outcome-card">
+        <span class="outcome-num">↑</span>
+        <h4>Improved Reach &amp; Conversions</h4>
+        <p>Reach expands organically as winning creatives are promoted by the algorithm to lookalike intent audiences.</p>
+      </div>
+      <div class="outcome-card">
+        <span class="outcome-num">∞</span>
+        <h4>Scalable Acquisition System</h4>
+        <p>Once a creative-funnel loop is proven, budget scaling becomes predictable with consistent CPL and ROAS targets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KEY SUCCESS FACTORS -->
+<section>
+  <div class="container">
+    <div class="section-label">Key Success Factors</div>
+    <h2 class="section-title">What Makes This Work</h2>
+    <p class="section-desc">Execution discipline across these four pillars determines whether this system compounds or stagnates.</p>
+
+    <div class="ksf-list">
+      <div class="ksf-item">
+        <div class="ksf-num">01</div>
+        <div>
+          <h4>Consistent Creative Testing</h4>
+          <p style="font-size: 12px; color: var(--text-secondary);">New creatives every 7–10 days. Kill fatigue before it costs CPMs.</p>
+        </div>
+      </div>
+      <div class="ksf-item">
+        <div class="ksf-num">02</div>
+        <div>
+          <h4>Strong Offer Positioning</h4>
+          <p style="font-size: 12px; color: var(--text-secondary);">A clear, compelling offer that makes clicking inevitable.</p>
+        </div>
+      </div>
+      <div class="ksf-item">
+        <div class="ksf-num">03</div>
+        <div>
+          <h4>Funnel-Based Approach</h4>
+          <p style="font-size: 12px; color: var(--text-secondary);">Never cold-sell. Warm first, convert second. Always.</p>
+        </div>
+      </div>
+      <div class="ksf-item">
+        <div class="ksf-num">04</div>
+        <div>
+          <h4>Continuous Optimisation</h4>
+          <p style="font-size: 12px; color: var(--text-secondary);">Weekly review of creative performance, CPL, and funnel drop-off points.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-box">
+    <p style="font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 0.75rem;">The Bottom Line</p>
+    <h2>Meta Ads in 2026 Is a System, Not a Hack</h2>
+    <p>With the right creative, accurate data, and a disciplined funnel — consistent, scalable results are not just possible. They're repeatable.</p>
+    <a href="https://academy-for-investors.com" class="cta-btn" target="_blank">
+      Visit Academy for Investors →
+    </a>
+  </div>
+</div>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = el.dataset.delay || 0;
+        setTimeout(() => el.classList.add('visible'), delay);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  // Observe all animated elements
+  document.querySelectorAll('.shift-card, .funnel-card, .creative-card, .phase-row, .track-card, .outcome-card, .ksf-item').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 80;
+    observer.observe(el);
+  });
+
+  // Budget bars animation
+  const budgetObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          document.getElementById('tofu-fill').style.width = '30%';
+          document.getElementById('bofu-fill').style.width = '70%';
+          animateNum('tofu-pct', 0, 30, 1200);
+          animateNum('bofu-pct', 0, 70, 1200);
+        }, 200);
+        budgetObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const budgetSection = document.querySelector('.budget-vis');
+  if (budgetSection) budgetObserver.observe(budgetSection);
+
+  function animateNum(id, start, end, duration) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const startTime = performance.now();
+    function update(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(start + (end - start) * eased) + '%';
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // Hero stat counter animation
+  document.querySelectorAll('.hero-stat .num').forEach(el => {
+    const txt = el.textContent.trim();
+    if (!isNaN(parseInt(txt))) {
+      const end = parseInt(txt);
+      const suffix = txt.replace(String(end), '');
+      let start = 0;
+      const dur = 1500;
+      const startTime = performance.now();
+      function tick(now) {
+        const p = Math.min((now - startTime) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * end) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      setTimeout(() => requestAnimationFrame(tick), 400);
+    }
+  });
+</script>
+</body>
+</html>
